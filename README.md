@@ -1,32 +1,22 @@
-# Hadi Risha: Portfolio (v2)
+# Portfolio
 
-A rebuilt, responsive one-page portfolio. React 19, Vite, Tailwind CSS v4, Framer Motion, EmailJS.
+Personal portfolio of Hadi Risha. Built with React, Vite and Tailwind CSS.
 
-## Run
+Live: https://hadirisha-portfolio.vercel.app/
+
+## Run locally
 
 ```bash
 npm install
-npm run dev      # http://localhost:5173
-npm run build    # production build in dist/
-npm run lint
+npm run dev
 ```
 
-## Contact form
+## Environment
 
-Copy your EmailJS values into `.env` (not committed):
+The contact form uses EmailJS. Add these to a `.env` file:
 
 ```
-VITE_EMAILJS_SERVICE_ID=...
-VITE_EMAILJS_TEMPLATE_ID=...
-VITE_EMAILJS_PUBLIC_KEY=...
+VITE_EMAILJS_SERVICE_ID=
+VITE_EMAILJS_TEMPLATE_ID=
+VITE_EMAILJS_PUBLIC_KEY=
 ```
-
-The template receives `firstName`, `lastName`, `phone`, `email`, `message`.
-
-## Where to edit content
-
-| What | File |
-| --- | --- |
-| Name, links, nav, roles, skills, services | `src/data/site.js` |
-| Projects (text, tech, links, images) | `src/data/projects.js` |
-| Colors and theme tokens | `src/index.css` (`:root` and `[data-theme="dark"]`) |
