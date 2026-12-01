@@ -1,4 +1,4 @@
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import emailjs from "@emailjs/browser";
 import Reveal from "./Reveal";
 import { profile } from "../data/site";
@@ -44,6 +44,13 @@ export default function Contact() {
     const plus = stripped.trimStart().startsWith("+") ? "+" : "";
     return plus + stripped.replace(/\+/g, "");
   };
+
+  // Clear the success or error message after a few seconds
+  useEffect(() => {
+    if (status.type !== "success" && status.type !== "error") return;
+    const t = setTimeout(() => setStatus({ type: "idle", text: "" }), 6000);
+    return () => clearTimeout(t);
+  }, [status]);
 
   const set = (key) => (e) => {
     const value = key === "phone" ? cleanPhone(e.target.value) : e.target.value;
