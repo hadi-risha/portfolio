@@ -38,8 +38,16 @@ export default function Contact() {
   const [status, setStatus] = useState({ type: "idle", text: "" });
   const [copied, setCopied] = useState(false);
 
+  // Phone keeps only digits, spaces, ( ) - and a single leading +
+  const cleanPhone = (raw) => {
+    const stripped = raw.replace(/[^\d\s()+-]/g, "");
+    const plus = stripped.trimStart().startsWith("+") ? "+" : "";
+    return plus + stripped.replace(/\+/g, "");
+  };
+
   const set = (key) => (e) => {
-    setValues((v) => ({ ...v, [key]: e.target.value }));
+    const value = key === "phone" ? cleanPhone(e.target.value) : e.target.value;
+    setValues((v) => ({ ...v, [key]: value }));
     if (errors[key]) setErrors((er) => ({ ...er, [key]: undefined }));
   };
 
@@ -152,7 +160,7 @@ export default function Contact() {
                   <input {...inputProps("email")} type="email" autoComplete="email" placeholder="you@example.com" />
                 </Field>
                 <Field id="phone" label="Phone (optional)" error={errors.phone}>
-                  <input {...inputProps("phone")} type="tel" autoComplete="tel" placeholder="+91 ..." />
+                  <input {...inputProps("phone")} type="tel" inputMode="tel" maxLength={20} autoComplete="tel" placeholder="+91 ..." />
                 </Field>
               </div>
               <Field id="message" label="Message" error={errors.message}>
