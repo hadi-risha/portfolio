@@ -70,7 +70,8 @@ export default function Contact() {
       );
       setValues(empty);
       setStatus({ type: "success", text: "Thanks! Your message is on its way. I'll get back to you soon." });
-    } catch {
+    } catch (err) {
+      console.error("EmailJS error:", err?.status, err?.text ?? err);
       setStatus({
         type: "error",
         text: `Something went wrong sending your message. Please try again, or email me at ${profile.email}.`,
