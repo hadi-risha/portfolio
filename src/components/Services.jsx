@@ -1,68 +1,33 @@
-import React from 'react'
-import "../styles/services.css"
+import Reveal from "./Reveal";
+import { services } from "../data/site";
 
-const Services = () => {
+export default function Services() {
   return (
-    <div className="mainContainer mb-20 px-20 mt-10 max-w-screen min-h-screen bg-gray-100 flex flex-col lg:flex-row space-x-28 lg:space-x-28">
-      <div className="headingContainer w-4/12 space-y-8 text-center lg:text-left">
-        <p className="mainHeading text-7xl font-bold">Services</p>
-        <p className="subHeading text-2xl poppins-regular">
-          I offer a comprehensive range of services to ensure that projects run
-          as smoothly as possible
-        </p>
-      </div>
+    <section id="services" className="section">
+      <div className="container-x">
+        <div className="grid gap-10 lg:grid-cols-[0.8fr_1.2fr] lg:gap-20">
+          <Reveal className="lg:sticky lg:top-28 lg:self-start">
+            <p className="eyebrow">Services</p>
+            <h2 className="section-title mt-3">How I can help</h2>
+            <p className="mt-5 max-w-md text-base leading-relaxed text-muted sm:text-lg">
+              A comprehensive range of services to make sure your project runs as smoothly as possible, from first
+              sketch to production.
+            </p>
+          </Reveal>
 
-
-      <div className="servicesContainer w-8/12 flex flex-col space-y-7 lg:flex-row lg:space-x-7 justify-center items-center">
-        <div className="serviceFirstContainer mt-64 w-1/2 space-y-8">
-          <div className="px-10 py-12 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">API Development & Integration</p>
-            <p className="text-base">
-              Building scalable APIs and integrating third-party services to
-              ensure seamless functionality.
-            </p>
-          </div>
-          <div className="px-6 py-9 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">Database Design & Management</p>
-            <p className="text-base">
-              Structuring efficient and secure databases to optimize performance
-              and maintain data integrity.
-            </p>
-          </div>
-          <div className="px-6 py-9 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">Authentication & Security</p>
-            <p className="text-base">
-              Implementing robust authentication, authorization, and encryption
-              to safeguard user data.
-            </p>
-          </div>
-        </div>
-        <div className="w-1/2 space-y-8">
-          <div className="px-6 py-9 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">UX/UI Design</p>
-            <p className="text-base">
-              Crafting intuitive and engaging user interfaces that enhance the
-              overall user experience.
-            </p>
-          </div>
-          <div className="px-6 py-9 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">Product Design</p>
-            <p className="text-base">
-              Creating innovative products that balance functionality,
-              usability, and aesthetics.
-            </p>
-          </div>
-          <div className="px-6 py-9 bg-white space-y-4 rounded-3xl">
-            <p className="text-2xl">UX Research & Writing</p>
-            <p className="text-base">
-              Writing clear and concise content that guides users and enhances
-              their digital experience.
-            </p>
-          </div>
+          <ul className="grid gap-4 sm:grid-cols-2">
+            {services.map((s, i) => (
+              <Reveal as="li" key={s.title} delay={(i % 2) * 0.08} className="card group p-6 transition-transform duration-300 hover:-translate-y-1">
+                <span className="grid h-10 w-10 place-items-center rounded-xl bg-accent/10 text-sm font-bold text-accent transition-colors group-hover:bg-accent group-hover:text-accent-fg">
+                  {String(i + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-5 text-lg font-semibold leading-snug">{s.title}</h3>
+                <p className="mt-2 text-sm leading-relaxed text-muted">{s.text}</p>
+              </Reveal>
+            ))}
+          </ul>
         </div>
       </div>
-    </div>
+    </section>
   );
 }
-
-export default Services;

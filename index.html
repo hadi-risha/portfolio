@@ -3,9 +3,35 @@
   <head>
     <meta charset="UTF-8" />
     <link rel="icon" type="image/png" href="/letterLogo.png" />
-
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Portfolio</title>
+    <title>Hadi Risha | MERN Stack Developer & Product Designer</title>
+    <meta
+      name="description"
+      content="Hadi Risha is a MERN stack developer and product designer from Bangalore, Karnataka, building fast, user-centered web applications."
+    />
+    <meta name="theme-color" content="#0c0c0d" />
+    <meta property="og:title" content="Hadi Risha | MERN Stack Developer & Product Designer" />
+    <meta
+      property="og:description"
+      content="Full stack web applications and product design: e-commerce, e-learning and more."
+    />
+    <meta property="og:type" content="website" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Playfair+Display:ital,wght@0,500;0,600;1,500;1,600&display=swap"
+      rel="stylesheet"
+    />
+    <script>
+      // Apply the saved (or system) theme before first paint to avoid a flash.
+      (function () {
+        try {
+          var saved = localStorage.getItem("theme");
+          var dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+          document.documentElement.dataset.theme = dark ? "dark" : "light";
+        } catch (e) {}
+      })();
+    </script>
   </head>
   <body>
     <div id="root"></div>

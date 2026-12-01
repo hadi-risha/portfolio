@@ -1,45 +1,34 @@
-import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
-import { useState } from "react";
 import Header from "./components/Header";
-import CopyRight from "./components/CopyRight";
-import ContactMe from "./pages/ContactMe";
-import Home from "./pages/Home";
+import ScrollProgress from "./components/ScrollProgress";
+import Hero from "./components/Hero";
+import About from "./components/About";
+import Projects from "./components/Projects";
+import Services from "./components/Services";
+import Contact from "./components/Contact";
+import Footer from "./components/Footer";
+import { useTheme } from "./hooks/useTheme";
 
-function App() {
+export default function App() {
+  const { theme, toggle } = useTheme();
 
   return (
-    <Router>
-      <div className="pt-10 w-full h-auto bg-gray-100">
-        <Header />
-        <Routes>
-          <Route path="/" element={<Home />} />
-          <Route path="/contact" element={<ContactMe />} />
-        </Routes>
-        <CopyRight />
-      </div>
-    </Router>
+    <>
+      <a
+        href="#about"
+        className="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[80] focus:rounded-lg focus:bg-accent focus:px-4 focus:py-2 focus:text-accent-fg"
+      >
+        Skip to content
+      </a>
+      <ScrollProgress />
+      <Header theme={theme} onToggleTheme={toggle} />
+      <main>
+        <Hero />
+        <About />
+        <Projects />
+        <Services />
+        <Contact />
+      </main>
+      <Footer />
+    </>
   );
-}
-
-export default App;
-
-
-
-
-
-// FONTS
-{
-  /* <p className="font-[Inter] font-light">This is Inter Light</p>
-    <p className="font-[Inter] font-semibold">This is Inter SemiBold</p>
-    <p className="font-[Inter] font-bold">This is Inter Bold</p> */
-}
-
-{
-  /* <p className="poppins-light">This is Light</p>
-<p className="poppins-regular">This is Regular</p>
-<p className="poppins-bold">This is Bold</p> */
-}
-
-{
-  /* <p className="font-playfair text-black">Done Projects</p> */
 }

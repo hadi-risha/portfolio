@@ -1,107 +1,135 @@
-import React, { useState } from "react";
-import { Link, useLocation } from "react-router-dom";
-import "../styles/header.css";
+import { useEffect, useState } from "react";
+import { AnimatePresence, motion } from "framer-motion";
+import { navLinks, profile } from "../data/site";
+import { useActiveSection } from "../hooks/useActiveSection";
+import { IconClose, IconGithub, IconLinkedin, IconMenu, IconMoon, IconSun } from "./Icons";
 
+const ids = navLinks.map((l) => l.id);
 
+export default function Header({ theme, onToggleTheme }) {
+  const active = useActiveSection(ids);
+  const [open, setOpen] = useState(false);
+  const [scrolled, setScrolled] = useState(false);
 
-const Header = () => {
-  const location = useLocation();
+  useEffect(() => {
+    const onScroll = () => setScrolled(window.scrollY > 12);
+    onScroll();
+    window.addEventListener("scroll", onScroll, { passive: true });
+    return () => window.removeEventListener("scroll", onScroll);
+  }, []);
 
-  const menuItems = [
-    { name: "Home", path: "/" },
-    { name: "Contact", path: "/contact" },
-  ];
+  // Close the mobile menu on Escape and lock page scroll while it is open.
+  useEffect(() => {
+    if (!open) return;
+    const onKey = (e) => e.key === "Escape" && setOpen(false);
+    document.addEventListener("keydown", onKey);
+    const prev = document.body.style.overflow;
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = prev;
+    };
+  }, [open]);
+
+  const linkClass = (id) =>
+    `relative px-3 py-2 text-sm font-medium transition-colors ${
+      active === id ? "text-fg" : "text-muted hover:text-fg"
+    }`;
 
   return (
-    <div className="mainContainer mx-20 max-w-screen h-20 py-4 px-8 flex flex-wrap items-center bg-white rounded-2xl justify-between gap-6">
-      <div className="leftContainer flex space-x-6 sm:space-x-4">
-        <Link to="/">
-          <p className="logoName font-[Inter] font-bold text-lg sm:text-sm">
-            HADI RISHA
-          </p>
-        </Link>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-6 sm:pt-4">
+      <div
+        className={`mx-auto flex h-16 max-w-6xl items-center justify-between gap-3 rounded-2xl border px-4 backdrop-blur-xl transition-all sm:px-6 ${
+          scrolled || open
+            ? "border-line bg-surface/85 shadow-[var(--shadow)]"
+            : "border-transparent bg-transparent"
+        }`}
+      >
+        <a href="#home" className="flex items-center gap-2 text-sm font-extrabold tracking-wide" aria-label="Hadi Risha, back to top">
+          <span className="grid h-8 w-8 place-items-center rounded-lg bg-accent text-accent-fg text-sm">H</span>
+          <span className="hidden sm:inline">HADI RISHA</span>
+        </a>
 
-        <div className="linkTextContainer flex space-x-6 sm:space-x-4">
-          {menuItems.map((item) => (
-            <Link
-              key={item.name}
-              to={item.path}
-              onClick={(e) => {
-                if (item.action?.current) {
-                  e.preventDefault();
-                  item.action.current();
-                }
-              }}
-              className="relative cursor-pointer group"
-            >
-              {/* Active & Hover Effect */}
-              <span
-                className={`absolute -top-2 left-0 bg-black transition-all duration-300 ${
-                  location.pathname === item.path
-                    ? "w-full h-[1px]" // Active state
-                    : "w-0 h-[1px] group-hover:w-full group-hover:h-[1.5px]" // Hover effect
-                }`}
-              ></span>
-              <p className="text-gray-800 text-base sm:text-xs">{item.name}</p>
-            </Link>
+        <nav aria-label="Primary" className="hidden items-center md:flex">
+          {navLinks.map((l) => (
+            <a key={l.id} href={`#${l.id}`} className={linkClass(l.id)} aria-current={active === l.id ? "true" : undefined}>
+              {l.label}
+              {active === l.id && (
+                <motion.span layoutId="nav-underline" className="absolute inset-x-3 -bottom-0.5 h-0.5 rounded bg-accent" />
+              )}
+            </a>
           ))}
+        </nav>
+
+        <div className="flex items-center gap-1.5 sm:gap-2">
+          <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="icon-btn hidden sm:grid">
+            <IconLinkedin />
+          </a>
+          <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn hidden sm:grid">
+            <IconGithub />
+          </a>
+          <button
+            type="button"
+            onClick={onToggleTheme}
+            aria-label={theme === "dark" ? "Switch to light theme" : "Switch to dark theme"}
+            className="icon-btn"
+          >
+            {theme === "dark" ? <IconSun /> : <IconMoon />}
+          </button>
+          <a href="#contact" className="btn btn-primary hidden !min-h-10 !px-4 lg:inline-flex">
+            <span className="h-2 w-2 rounded-full bg-green-400 ring-4 ring-green-400/30" />
+            Available for projects
+          </a>
+          <button
+            type="button"
+            className="icon-btn md:hidden"
+            aria-label={open ? "Close menu" : "Open menu"}
+            aria-expanded={open}
+            aria-controls="mobile-menu"
+            onClick={() => setOpen((o) => !o)}
+          >
+            {open ? <IconClose /> : <IconMenu />}
+          </button>
         </div>
       </div>
 
-      <div className="rightContainer flex space-x-6 items-center">
-        {/* LinkedIn icon */}
-        <div
-          className="cursor-pointer"
-          onClick={() =>
-            window.open("https://www.linkedin.com/in/hadi-risha/", "_blank")
-          }
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={24}
-            height={24}
-            viewBox="0 0 24 24"
+      <AnimatePresence>
+        {open && (
+          <motion.div
+            id="mobile-menu"
+            initial={{ opacity: 0, y: -8 }}
+            animate={{ opacity: 1, y: 0 }}
+            exit={{ opacity: 0, y: -8 }}
+            transition={{ duration: 0.2 }}
+            className="mx-auto mt-2 max-w-6xl overflow-hidden rounded-2xl border border-line bg-surface/95 p-3 shadow-[var(--shadow)] backdrop-blur-xl md:hidden"
           >
-            <path
-              fill="#000"
-              d="M17.303 2.25H6.697A4.447 4.447 0 0 0 2.25 6.697v10.606a4.447 4.447 0 0 0 4.447 4.447h10.606a4.447 4.447 0 0 0 4.447-4.447V6.697a4.447 4.447 0 0 0-4.447-4.447m-8.46 15.742a.4.4 0 0 1-.4.423h-1.78a.41.41 0 0 1-.4-.412V10.6a.4.4 0 0 1 .4-.411h1.78a.4.4 0 0 1 .4.411zM7.52 8.632a1.467 1.467 0 1 1 .022-2.935A1.467 1.467 0 0 1 7.52 8.63m10.817 9.35a.39.39 0 0 1-.378.388H16.08a.39.39 0 0 1-.378-.389v-3.424c0-.511.156-2.223-1.356-2.223c-1.179 0-1.412 1.2-1.457 1.734v3.991a.39.39 0 0 1-.378.39h-1.823a.39.39 0 0 1-.389-.39v-7.493a.39.39 0 0 1 .39-.378h1.822a.39.39 0 0 1 .39.378v.645a2.59 2.59 0 0 1 2.434-1.112c3.035 0 3.024 2.835 3.024 4.447z"
-              strokeWidth={0.5}
-              stroke="#000"
-            ></path>
-          </svg>
-        </div>
-
-        {/* GitHub icon */}
-        <div
-          className="cursor-pointer"
-          onClick={() =>
-            window.open("https://github.com/hadi-risha/", "_blank")
-          }
-        >
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            width={24}
-            height={24}
-            viewBox="0 0 24 24"
-          >
-            <path
-              fill="#000"
-              d="M12.001 2c-5.525 0-10 4.475-10 10a9.99 9.99 0 0 0 6.837 9.488c.5.087.688-.213.688-.476c0-.237-.013-1.024-.013-1.862c-2.512.463-3.162-.612-3.362-1.175c-.113-.288-.6-1.175-1.025-1.413c-.35-.187-.85-.65-.013-.662c.788-.013 1.35.725 1.538 1.025c.9 1.512 2.337 1.087 2.912.825c.088-.65.35-1.087.638-1.337c-2.225-.25-4.55-1.113-4.55-4.938c0-1.088.387-1.987 1.025-2.687c-.1-.25-.45-1.275.1-2.65c0 0 .837-.263 2.75 1.024a9.3 9.3 0 0 1 2.5-.337c.85 0 1.7.112 2.5.337c1.913-1.3 2.75-1.024 2.75-1.024c.55 1.375.2 2.4.1 2.65c.637.7 1.025 1.587 1.025 2.687c0 3.838-2.337 4.688-4.562 4.938c.362.312.675.912.675 1.85c0 1.337-.013 2.412-.013 2.75c0 .262.188.574.688.474A10.02 10.02 0 0 0 22 12c0-5.525-4.475-10-10-10"
-              strokeWidth={0.5}
-              stroke="#000"
-            ></path>
-          </svg>
-        </div>
-
-        <Link to="/contact">
-          <div className="secondContact py-3 px-6 border border-gray-500 rounded-lg flex items-center space-x-2">
-            <div className="w-3 h-3 bg-green-400 rounded-full"></div>
-            <p>Available for Projects</p>
-          </div>
-        </Link>
-      </div>
-    </div>
+            <nav aria-label="Mobile" className="flex flex-col">
+              {navLinks.map((l) => (
+                <a
+                  key={l.id}
+                  href={`#${l.id}`}
+                  onClick={() => setOpen(false)}
+                  className={`rounded-xl px-4 py-3 text-base font-medium ${
+                    active === l.id ? "bg-surface-2 text-fg" : "text-muted"
+                  }`}
+                >
+                  {l.label}
+                </a>
+              ))}
+            </nav>
+            <div className="mt-2 flex items-center justify-between gap-3 border-t border-line px-2 pt-3">
+              <span className="flex items-center gap-2 text-sm text-muted">
+                <span className="h-2 w-2 rounded-full bg-green-400 ring-4 ring-green-400/30" />
+                Available for projects
+              </span>
+              <div className="flex gap-1.5">
+                <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="icon-btn"><IconLinkedin /></a>
+                <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn"><IconGithub /></a>
+              </div>
+            </div>
+          </motion.div>
+        )}
+      </AnimatePresence>
+    </header>
   );
-};
-
-export default Header;
+}

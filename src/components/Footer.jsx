@@ -1,49 +1,34 @@
-import React from 'react'
-import { Link } from 'react-router-dom';
-import "../styles/footer.css"
+import { profile } from "../data/site";
+import { IconArrowUp, IconArrowUpRight, IconGithub, IconLinkedin } from "./Icons";
 
-const Footer = ({ scrollToIntro }) => {
+export default function Footer() {
   return (
-    <div className="px-20 pt-20 max-w-screen h-[auto] bg-black flex justify-center text-center">
-      <div className="mainContainer space-y-6">
-        <p className="text-white block">
-          Let's turn your ideas into a stunning reality.
-        </p>
-        <p className="secondText text-7xl font-bold text-white block">
-          Have a Project?
-        </p>
-        <Link to="/contact">
-          <p className="mt-6 px-6 py-2 border border-white text-white inline-block">
-            Let's talk
-          </p>
-        </Link>
+    <footer className="overflow-hidden bg-[#0c0c0d] text-[#f4f2ee]">
+      <div className="container-x pt-16 text-center sm:pt-24">
+        <p className="text-sm text-[#a1a1aa]">Let's turn your ideas into a stunning reality.</p>
+        <h2 className="mt-3 text-[clamp(2.4rem,8vw,5.5rem)] font-extrabold leading-none tracking-tight">Have a project?</h2>
+        <a
+          href="#contact"
+          className="btn mt-8 !border-white/30 !text-[#f4f2ee] hover:!border-white"
+        >
+          Let's talk <IconArrowUpRight width={18} height={18} />
+        </a>
 
-        <div className="lastSection ml-20 mt-16 flex items-end">
-          <p className="myName text-[#272727] w-full text-[13vw] font-bold leading-none">
-            Hadi Risha
-          </p>
-          <button onClick={scrollToIntro} className=" mb-6 cursor-pointer">
-            <svg
-              xmlns="http://www.w3.org/2000/svg"
-              width={41}
-              height={61}
-              viewBox="0 0 21 21"
-              className="scrollBtn"
-            >
-              <path
-                fill="none"
-                stroke="#fff"
-                strokeLinecap="round"
-                strokeLinejoin="round"
-                d="m14.5 7.5l-4-4l-4.029 4m4.029-4v13"
-                strokeWidth={1}
-              ></path>
-            </svg>
-          </button>
+        <p aria-hidden="true" className="mt-14 select-none text-[clamp(3rem,16vw,12rem)] font-extrabold leading-[0.85] tracking-tighter text-white/[0.07]">
+          Hadi Risha
+        </p>
+      </div>
+
+      <div className="border-t border-white/10">
+        <div className="container-x flex flex-col items-center justify-between gap-4 py-6 text-sm text-[#a1a1aa] sm:flex-row">
+          <p>© {new Date().getFullYear()} Hadi Risha. All rights reserved.</p>
+          <div className="flex items-center gap-2">
+            <a href={profile.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn profile" className="icon-btn !border-white/15 !bg-white/5 !text-[#f4f2ee]"><IconLinkedin /></a>
+            <a href={profile.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub profile" className="icon-btn !border-white/15 !bg-white/5 !text-[#f4f2ee]"><IconGithub /></a>
+            <a href="#home" aria-label="Back to top" className="icon-btn !border-white/15 !bg-white/5 !text-[#f4f2ee]"><IconArrowUp /></a>
+          </div>
         </div>
       </div>
-    </div>
+    </footer>
   );
-};
-
-export default Footer;
+}
